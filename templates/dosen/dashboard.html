@@ -1,0 +1,32 @@
+{% extends "layout/base_dashboard.html" %}
+{% set active = 'dashboard' %}
+{% block page_title %}Dashboard Dosen{% endblock %}
+{% block content %}
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card text-bg-primary shadow-sm">
+            <div class="card-body">
+                <h6>Nama</h6>
+                <h4>{{ profil.nama_lengkap }}</h4>
+                <small>NIDN: {{ profil.nidn }}</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h6 class="text-muted">Mahasiswa Bimbingan</h6>
+                <h3>{{ total_bimbingan }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h6 class="text-muted">Judul Menunggu Persetujuan</h6>
+                <h3>{{ total_pending }}</h3>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

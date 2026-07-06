@@ -1,0 +1,21 @@
+{% extends "layout/base_dashboard.html" %}
+{% set active = 'pengajuan' %}
+{% block page_title %}Monitoring Pengajuan Judul{% endblock %}
+{% block content %}
+<table class="table table-bordered bg-white">
+    <thead><tr><th>Mahasiswa</th><th>Judul</th><th>Dosen Dituju</th><th>Status</th><th>Tanggal</th></tr></thead>
+    <tbody>
+        {% for p in pengajuan_list %}
+        <tr>
+            <td>{{ p.mahasiswa.nama_lengkap }}</td>
+            <td>{{ p.judul }}</td>
+            <td>{{ p.dosen.nama_lengkap if p.dosen else '-' }}</td>
+            <td><span class="badge bg-{{ 'success' if p.status=='disetujui' else 'danger' if p.status=='ditolak' else 'secondary' }}">{{ p.status }}</span></td>
+            <td>{{ p.created_at.strftime('%d-%m-%Y') }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="text-center">Belum ada pengajuan.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

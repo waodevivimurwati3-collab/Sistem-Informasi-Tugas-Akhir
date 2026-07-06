@@ -1,0 +1,29 @@
+{% extends "layout/base_dashboard.html" %}
+{% set active = 'data_prodi' %}
+{% block page_title %}Edit Program Studi{% endblock %}
+{% block content %}
+<div class="card shadow-sm" style="max-width:600px;">
+    <div class="card-body">
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label">Kode Prodi</label>
+                <input type="text" name="kode_prodi" class="form-control" value="{{ prodi.kode_prodi }}" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Nama Prodi</label>
+                <input type="text" name="nama_prodi" class="form-control" value="{{ prodi.nama_prodi }}" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Jenjang</label>
+                <select name="jenjang" class="form-select">
+                    <option {{ 'selected' if prodi.jenjang=='S1' }}>S1</option>
+                    <option {{ 'selected' if prodi.jenjang=='D3' }}>D3</option>
+                    <option {{ 'selected' if prodi.jenjang=='D4' }}>D4</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+            <a href="{{ url_for('admin.data_prodi') }}" class="btn btn-outline-secondary">Batal</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

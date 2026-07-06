@@ -1,0 +1,58 @@
+{% extends "layout/base_dashboard.html" %}
+{% set active = 'data_mahasiswa' %}
+{% block page_title %}Edit Mahasiswa{% endblock %}
+{% block content %}
+<div class="card shadow-sm" style="max-width:700px;">
+    <div class="card-body">
+        <form method="POST">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Nama Lengkap</label>
+                    <input type="text" name="nama_lengkap" class="form-control" value="{{ mhs.nama_lengkap }}" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">NIM</label>
+                    <input type="text" class="form-control" value="{{ mhs.nim }}" disabled>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Program Studi</label>
+                    <select name="prodi_id" class="form-select">
+                        <option value="">-- Pilih Prodi --</option>
+                        {% for p in prodi_list %}
+                        <option value="{{ p.id }}" {{ 'selected' if mhs.prodi_id==p.id }}>{{ p.nama_prodi }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Semester</label>
+                    <input type="number" name="semester" class="form-control" value="{{ mhs.semester }}" min="1" max="14">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">No. HP</label>
+                    <input type="text" name="no_hp" class="form-control" value="{{ mhs.no_hp or '' }}">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Dosen Pembimbing</label>
+                    <select name="dosen_pembimbing_id" class="form-select">
+                        <option value="">-- Belum ada --</option>
+                        {% for d in dosen_list %}
+                        <option value="{{ d.id }}" {{ 'selected' if mhs.dosen_pembimbing_id==d.id }}>{{ d.nama_lengkap }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <hr>
+            <div class="mb-3">
+                <label class="form-label">Reset Password (kosongkan jika tidak ingin mengubah)</label>
+                <input type="password" name="password" class="form-control" placeholder="Password baru">
+            </div>
+            <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+            <a href="{{ url_for('admin.data_mahasiswa') }}" class="btn btn-outline-secondary">Batal</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

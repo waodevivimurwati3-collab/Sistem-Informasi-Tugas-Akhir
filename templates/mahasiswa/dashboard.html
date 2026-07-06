@@ -1,0 +1,37 @@
+{% extends "layout/base_dashboard.html" %}
+{% set active = 'dashboard' %}
+{% block page_title %}Dashboard Mahasiswa{% endblock %}
+{% block content %}
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card text-bg-primary shadow-sm">
+            <div class="card-body">
+                <h6>Nama</h6>
+                <h4>{{ profil.nama_lengkap }}</h4>
+                <small>NIM: {{ profil.nim }}</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h6 class="text-muted">Total Pengajuan Judul</h6>
+                <h3>{{ total_pengajuan }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h6 class="text-muted">Jadwal Mendatang</h6>
+                <h3>{{ total_jadwal }}</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a href="{{ url_for('mahasiswa.ajukan_judul') }}" class="btn btn-primary">Ajukan Judul Baru</a>
+    <a href="{{ url_for('mahasiswa.upload_proposal') }}" class="btn btn-outline-primary">Upload Proposal</a>
+</div>
+{% endblock %}

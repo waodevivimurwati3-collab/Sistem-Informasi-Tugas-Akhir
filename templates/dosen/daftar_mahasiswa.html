@@ -1,0 +1,20 @@
+{% extends "layout/base_dashboard.html" %}
+{% set active = 'daftar_mahasiswa' %}
+{% block page_title %}Daftar Mahasiswa Bimbingan{% endblock %}
+{% block content %}
+<table class="table table-bordered bg-white">
+    <thead><tr><th>NIM</th><th>Nama</th><th>Semester</th><th>No. HP</th></tr></thead>
+    <tbody>
+        {% for m in mahasiswa_list %}
+        <tr>
+            <td>{{ m.nim }}</td>
+            <td>{{ m.nama_lengkap }}</td>
+            <td>{{ m.semester }}</td>
+            <td>{{ m.no_hp or '-' }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="text-center">Belum ada mahasiswa bimbingan.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

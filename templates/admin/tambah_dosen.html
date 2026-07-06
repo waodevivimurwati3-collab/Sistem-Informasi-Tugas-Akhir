@@ -1,0 +1,58 @@
+{% extends "layout/base_dashboard.html" %}
+{% set active = 'data_dosen' %}
+{% block page_title %}Tambah Dosen{% endblock %}
+{% block content %}
+<div class="card shadow-sm" style="max-width:700px;">
+    <div class="card-body">
+        <form method="POST">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Nama Lengkap (dengan gelar)</label>
+                    <input type="text" name="nama_lengkap" class="form-control" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">NIDN</label>
+                    <input type="text" name="nidn" class="form-control" required>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Program Studi</label>
+                    <select name="prodi_id" class="form-select">
+                        <option value="">-- Pilih Prodi --</option>
+                        {% for p in prodi_list %}
+                        <option value="{{ p.id }}">{{ p.nama_prodi }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Jabatan Fungsional</label>
+                    <input type="text" name="jabatan_fungsional" class="form-control" placeholder="misal: Lektor">
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">No. HP</label>
+                <input type="text" name="no_hp" class="form-control">
+            </div>
+            <hr>
+            <p class="text-muted small">Akun login untuk dosen ini:</p>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Username</label>
+                    <input type="text" name="username" class="form-control" required>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" name="email" class="form-control" required>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Password</label>
+                    <input type="password" name="password" class="form-control" required>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Simpan</button>
+            <a href="{{ url_for('admin.data_dosen') }}" class="btn btn-outline-secondary">Batal</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

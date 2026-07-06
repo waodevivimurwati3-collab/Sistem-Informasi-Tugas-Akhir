@@ -1,0 +1,9 @@
+{% extends "layout/base_public.html" %}
+{% block title %}Halaman Tidak Ditemukan{% endblock %}
+{% block content %}
+<div class="text-center py-5">
+    <h1 class="display-1 text-secondary">404</h1>
+    <p class="fs-4">Halaman yang Anda cari tidak ditemukan.</p>
+    <a href="{{ url_for('home') }}" class="btn btn-primary">Kembali ke Beranda</a>
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "layout/base_dashboard.html" %}
+{% set active = 'status' %}
+{% block page_title %}Status Pengajuan{% endblock %}
+{% block content %}
+<h5>Status Pengajuan Judul</h5>
+<table class="table table-bordered bg-white">
+    <thead><tr><th>Judul</th><th>Status</th><th>Catatan Dosen</th><th>Tanggal</th></tr></thead>
+    <tbody>
+        {% for p in pengajuan_list %}
+        <tr>
+            <td>{{ p.judul }}</td>
+            <td>
+                <span class="badge bg-{{ 'success' if p.status=='disetujui' else 'danger' if p.status=='ditolak' else 'secondary' }}">
+                    {{ p.status }}
+                </span>
+            </td>
+            <td>{{ p.catatan_dosen or '-' }}</td>
+            <td>{{ p.created_at.strftime('%d-%m-%Y') }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="text-center">Belum ada pengajuan.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h5 class="mt-4">Status Proposal</h5>
+<table class="table table-bordered bg-white">
+    <thead><tr><th>File</th><th>Versi</th><th>Status</th><th>Tanggal Upload</th></tr></thead>
+    <tbody>
+        {% for p in proposal_list %}
+        <tr>
+            <td>{{ p.file_path }}</td>
+            <td>{{ p.versi }}</td>
+            <td><span class="badge bg-info text-dark">{{ p.status }}</span></td>
+            <td>{{ p.uploaded_at.strftime('%d-%m-%Y') }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="text-center">Belum ada proposal diupload.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

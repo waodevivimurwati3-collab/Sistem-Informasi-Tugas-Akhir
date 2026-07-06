@@ -1,0 +1,64 @@
+{% extends "layout/base_dashboard.html" %}
+{% set active = 'penjadwalan' %}
+{% block page_title %}Penjadwalan{% endblock %}
+{% block content %}
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <form method="POST" class="row g-2">
+            <div class="col-md-3">
+                <label class="form-label">Mahasiswa</label>
+                <select name="mahasiswa_id" class="form-select" required>
+                    {% for m in mahasiswa_list %}
+                    <option value="{{ m.id }}">{{ m.nama_lengkap }} ({{ m.nim }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Jenis</label>
+                <select name="jenis" class="form-select">
+                    <option value="bimbingan">Bimbingan</option>
+                    <option value="seminar_proposal">Seminar Proposal</option>
+                    <option value="sidang_akhir">Sidang Akhir</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Tanggal</label>
+                <input type="date" name="tanggal" class="form-control" required>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Waktu</label>
+                <input type="time" name="waktu" class="form-control" required>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Ruangan</label>
+                <input type="text" name="ruangan" class="form-control">
+            </div>
+            <div class="col-md-1 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary w-100">Buat</button>
+            </div>
+            <div class="col-12">
+                <label class="form-label">Keterangan</label>
+                <input type="text" name="keterangan" class="form-control">
+            </div>
+        </form>
+    </div>
+</div>
+
+<table class="table table-bordered bg-white">
+    <thead><tr><th>Mahasiswa</th><th>Jenis</th><th>Tanggal</th><th>Waktu</th><th>Ruangan</th><th>Status</th></tr></thead>
+    <tbody>
+        {% for j in jadwal_list %}
+        <tr>
+            <td>{{ j.mahasiswa.nama_lengkap }}</td>
+            <td>{{ j.jenis.replace('_',' ')|title }}</td>
+            <td>{{ j.tanggal.strftime('%d-%m-%Y') }}</td>
+            <td>{{ j.waktu.strftime('%H:%M') }}</td>
+            <td>{{ j.ruangan or '-' }}</td>
+            <td><span class="badge bg-secondary">{{ j.status }}</span></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-center">Belum ada jadwal.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

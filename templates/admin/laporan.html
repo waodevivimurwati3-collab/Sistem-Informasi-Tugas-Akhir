@@ -1,0 +1,29 @@
+{% extends "layout/base_dashboard.html" %}
+{% set active = 'laporan' %}
+{% block page_title %}Laporan{% endblock %}
+{% block content %}
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="card text-bg-success shadow-sm"><div class="card-body">
+            <h6>Total Lulus Seminar Proposal</h6><h3>{{ total_lulus_seminar }}</h3>
+        </div></div>
+    </div>
+    <div class="col-md-6">
+        <div class="card text-bg-primary shadow-sm"><div class="card-body">
+            <h6>Total Lulus Sidang Akhir</h6><h3>{{ total_lulus_sidang }}</h3>
+        </div></div>
+    </div>
+</div>
+
+<h5>Jumlah Mahasiswa per Program Studi</h5>
+<table class="table table-bordered bg-white">
+    <thead><tr><th>Prodi</th><th>Jumlah Mahasiswa</th></tr></thead>
+    <tbody>
+        {% for nama_prodi, jumlah in per_prodi %}
+        <tr><td>{{ nama_prodi }}</td><td>{{ jumlah }}</td></tr>
+        {% else %}
+        <tr><td colspan="2" class="text-center">Belum ada data.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

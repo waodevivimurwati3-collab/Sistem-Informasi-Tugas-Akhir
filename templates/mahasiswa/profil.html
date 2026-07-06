@@ -1,0 +1,28 @@
+{% extends "layout/base_dashboard.html" %}
+{% set active = 'profil' %}
+{% block page_title %}Profil{% endblock %}
+{% block content %}
+<div class="card shadow-sm" style="max-width:600px;">
+    <div class="card-body">
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label">NIM</label>
+                <input type="text" class="form-control" value="{{ profil.nim }}" disabled>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Nama Lengkap</label>
+                <input type="text" name="nama_lengkap" class="form-control" value="{{ profil.nama_lengkap }}" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Semester</label>
+                <input type="number" name="semester" class="form-control" value="{{ profil.semester }}">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">No. HP</label>
+                <input type="text" name="no_hp" class="form-control" value="{{ profil.no_hp or '' }}">
+            </div>
+            <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "layout/base_dashboard.html" %}
+{% set active = 'data_dosen' %}
+{% block page_title %}Data Dosen{% endblock %}
+{% block content %}
+<div class="mb-3">
+    <a href="{{ url_for('admin.tambah_dosen') }}" class="btn btn-primary">
+        <i class="bi bi-plus-lg"></i> Tambah Dosen
+    </a>
+</div>
+<table class="table table-bordered bg-white align-middle">
+    <thead><tr><th>NIDN</th><th>Nama</th><th>Prodi</th><th>No. HP</th><th>Aksi</th></tr></thead>
+    <tbody>
+        {% for d in dosen_list %}
+        <tr>
+            <td>{{ d.nidn }}</td>
+            <td>{{ d.nama_lengkap }}</td>
+            <td>{{ d.prodi.nama_prodi if d.prodi else '-' }}</td>
+            <td>{{ d.no_hp or '-' }}</td>
+            <td>
+                <a href="{{ url_for('admin.edit_dosen', id=d.id) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+                <form method="POST" action="{{ url_for('admin.hapus_dosen', id=d.id) }}" class="d-inline" onsubmit="return confirm('Hapus data ini?')">
+                    <button class="btn btn-sm btn-danger">Hapus</button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="text-center">Belum ada data dosen.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

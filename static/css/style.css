@@ -1,0 +1,28 @@
+body {
+    background-color: #f4f6f9;
+}
+
+.sidebar .nav-link {
+    color: #dee2e6;
+    border-radius: 6px;
+    margin-bottom: 2px;
+}
+
+.sidebar .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #fff;
+}
+
+.sidebar .nav-link.active {
+    background-color: #0d6efd;
+    color: #fff;
+}
+
+.card {
+    border: none;
+    border-radius: 10px;
+}
+
+footer {
+    margin-top: auto;
+}

@@ -1,0 +1,32 @@
+{% extends "layout/base_dashboard.html" %}
+{% set active = 'data_mahasiswa' %}
+{% block page_title %}Data Mahasiswa{% endblock %}
+{% block content %}
+<div class="mb-3">
+    <a href="{{ url_for('admin.tambah_mahasiswa') }}" class="btn btn-primary">
+        <i class="bi bi-plus-lg"></i> Tambah Mahasiswa
+    </a>
+</div>
+<table class="table table-bordered bg-white align-middle">
+    <thead><tr><th>NIM</th><th>Nama</th><th>Prodi</th><th>Semester</th><th>Dosen Pembimbing</th><th>Aksi</th></tr></thead>
+    <tbody>
+        {% for m in mahasiswa_list %}
+        <tr>
+            <td>{{ m.nim }}</td>
+            <td>{{ m.nama_lengkap }}</td>
+            <td>{{ m.prodi.nama_prodi if m.prodi else '-' }}</td>
+            <td>{{ m.semester }}</td>
+            <td>{{ m.dosen_pembimbing.nama_lengkap if m.dosen_pembimbing else '-' }}</td>
+            <td>
+                <a href="{{ url_for('admin.edit_mahasiswa', id=m.id) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+                <form method="POST" action="{{ url_for('admin.hapus_mahasiswa', id=m.id) }}" class="d-inline" onsubmit="return confirm('Hapus data ini?')">
+                    <button class="btn btn-sm btn-danger">Hapus</button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-center">Belum ada data mahasiswa.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

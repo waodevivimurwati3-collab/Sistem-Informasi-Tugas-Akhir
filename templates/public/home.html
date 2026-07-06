@@ -1,0 +1,43 @@
+{% extends "layout/base_public.html" %}
+{% block title %}Beranda{% endblock %}
+{% block content %}
+<div class="p-5 mb-4 bg-light rounded-3 text-center">
+    <h1 class="display-5 fw-bold">Sistem Informasi Tugas Akhir</h1>
+    <p class="col-md-8 mx-auto fs-5">
+        Kelola pengajuan judul, bimbingan, seminar, hingga sidang tugas akhir
+        secara terintegrasi dan transparan.
+    </p>
+    <a href="{{ url_for('auth.login') }}" class="btn btn-primary btn-lg me-2">Masuk</a>
+    <a href="{{ url_for('auth.register') }}" class="btn btn-outline-secondary btn-lg">Daftar</a>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <i class="bi bi-mortarboard fs-1 text-primary"></i>
+                <h5 class="card-title mt-3">Mahasiswa</h5>
+                <p class="card-text">Ajukan judul, unggah proposal, dan pantau progres tugas akhir.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <i class="bi bi-person-workspace fs-1 text-primary"></i>
+                <h5 class="card-title mt-3">Dosen</h5>
+                <p class="card-text">Setujui judul, berikan revisi, dan nilai seminar/sidang mahasiswa bimbingan.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <i class="bi bi-gear-wide-connected fs-1 text-primary"></i>
+                <h5 class="card-title mt-3">Admin</h5>
+                <p class="card-text">Kelola data mahasiswa, dosen, prodi, penjadwalan, dan laporan.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

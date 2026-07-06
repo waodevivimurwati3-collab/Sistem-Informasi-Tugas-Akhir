@@ -1,0 +1,21 @@
+{% extends "layout/base_dashboard.html" %}
+{% set active = 'jadwal' %}
+{% block page_title %}Jadwal{% endblock %}
+{% block content %}
+<table class="table table-bordered bg-white">
+    <thead><tr><th>Jenis</th><th>Tanggal</th><th>Waktu</th><th>Ruangan</th><th>Status</th></tr></thead>
+    <tbody>
+        {% for j in jadwal_list %}
+        <tr>
+            <td>{{ j.jenis.replace('_',' ')|title }}</td>
+            <td>{{ j.tanggal.strftime('%d-%m-%Y') }}</td>
+            <td>{{ j.waktu.strftime('%H:%M') }}</td>
+            <td>{{ j.ruangan or '-' }}</td>
+            <td><span class="badge bg-secondary">{{ j.status }}</span></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="text-center">Belum ada jadwal.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

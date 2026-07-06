@@ -1,0 +1,32 @@
+{% extends "layout/base_dashboard.html" %}
+{% set active = 'persetujuan_judul' %}
+{% block page_title %}Persetujuan Judul{% endblock %}
+{% block content %}
+<table class="table table-bordered bg-white align-middle">
+    <thead><tr><th>Mahasiswa</th><th>Judul</th><th>Deskripsi</th><th>Status</th><th>Aksi</th></tr></thead>
+    <tbody>
+        {% for p in pengajuan_list %}
+        <tr>
+            <td>{{ p.mahasiswa.nama_lengkap }}</td>
+            <td>{{ p.judul }}</td>
+            <td>{{ p.deskripsi }}</td>
+            <td><span class="badge bg-{{ 'success' if p.status=='disetujui' else 'danger' if p.status=='ditolak' else 'secondary' }}">{{ p.status }}</span></td>
+            <td>
+                {% if p.status == 'diajukan' %}
+                <form method="POST" class="d-flex gap-1">
+                    <input type="hidden" name="pengajuan_id" value="{{ p.id }}">
+                    <input type="text" name="catatan" class="form-control form-control-sm" placeholder="Catatan (opsional)">
+                    <button type="submit" name="aksi" value="setuju" class="btn btn-success btn-sm">Setuju</button>
+                    <button type="submit" name="aksi" value="tolak" class="btn btn-danger btn-sm">Tolak</button>
+                </form>
+                {% else %}
+                <em>Sudah diproses</em>
+                {% endif %}
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="text-center">Belum ada pengajuan judul.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

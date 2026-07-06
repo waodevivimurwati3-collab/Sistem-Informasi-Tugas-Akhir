@@ -1,0 +1,30 @@
+{% extends "layout/base_dashboard.html" %}
+{% set active = 'upload_proposal' %}
+{% block page_title %}Upload Proposal{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        {% if pengajuan_list %}
+        <form method="POST" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label class="form-label">Judul yang Disetujui</label>
+                <select name="pengajuan_judul_id" class="form-select" required>
+                    {% for p in pengajuan_list %}
+                    <option value="{{ p.id }}">{{ p.judul }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">File Proposal (PDF/DOC/DOCX, maks 10MB)</label>
+                <input type="file" name="file_proposal" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Upload</button>
+        </form>
+        {% else %}
+        <div class="alert alert-warning mb-0">
+            Belum ada judul yang disetujui. Ajukan judul terlebih dahulu dan tunggu persetujuan dosen.
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
